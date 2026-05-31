@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>FreshHire — Jobs Portal for Freshers</title>
+<meta name="description" content="FreshHire is a jobs portal built for freshers. Browse entry-level jobs, internships and apply with a single click." />
+<link rel="stylesheet" href="style.css" />
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="container nav">
+    <a href="#" class="logo">Fresh<span>Hire</span></a>
+    <nav class="nav-links">
+      <a href="#jobs">Jobs</a>
+      <a href="#categories">Categories</a>
+      <a href="#how">How it works</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-cta">
+      <button class="btn btn-ghost" id="loginBtn">Login</button>
+      <button class="btn btn-primary" id="signupBtn">Sign Up</button>
+    </div>
+  </div>
+</header>
+    <div class="nav-cta" id="navCta">
+      <button class="btn btn-ghost" id="loginBtn">Login</button>
+      <button class="btn btn-primary" id="signupBtn">Sign Up</button>
+    </div>
+    <div class="nav-cta" id="navUser" style="display:none">
+      <button class="btn btn-ghost" id="profileBtn">My Profile</button>
+      <button class="btn btn-outline" id="logoutBtn">Logout</button>
+      <span class="user-pill" id="userPill"></span>
+    </div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-text">
+      <span class="badge">10,000+ entry-level jobs</span>
+      <h1>Your first job, <span class="grad">made simple.</span></h1>
+      <p>FreshHire connects freshers with hiring companies. Discover internships, full-time roles, and walk-in drives — all in one place.</p>
+
+      <form class="search-bar" id="searchForm">
+        <input type="text" id="searchKeyword" placeholder="Job title, skill or company" />
+        <input type="text" id="searchLocation" placeholder="Location" />
+        <button class="btn btn-primary" type="submit">Search Jobs</button>
+      </form>
+
+      <div class="hero-stats">
+        <div><strong>10K+</strong><span>Open roles</span></div>
+        <div><strong>2K+</strong><span>Companies</span></div>
+        <div><strong>50K+</strong><span>Freshers hired</span></div>
+      </div>
+    </div>
+    <div class="hero-card-wrap">
+      <div class="floating-card card-a">
+        <div class="company-logo">G</div>
+        <div>
+          <h4>Software Engineer Intern</h4>
+          <p>Google · Bengaluru · ₹50K/mo</p>
+        </div>
+      </div>
+      <div class="floating-card card-b">
+        <div class="company-logo alt">M</div>
+        <div>
+          <h4>Data Analyst — Fresher</h4>
+          <p>Microsoft · Hyderabad · ₹8 LPA</p>
+        </div>
+      </div>
+      <div class="floating-card card-c">
+        <div class="company-logo alt2">Z</div>
+        <div>
+          <h4>Frontend Developer</h4>
+          <p>Zomato · Remote · ₹6 LPA</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section id="categories" class="section">
+  <div class="container">
+    <h2 class="section-title">Browse by category</h2>
+    <p class="section-sub">Find roles tailored for freshers across top in-demand fields.</p>
+    <div class="cat-grid" id="catGrid"></div>
+  </div>
+</section>
+
+<!-- JOBS -->
+<section id="jobs" class="section section-alt">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title">Latest jobs for freshers</h2>
+        <p class="section-sub">Updated daily. Apply in one click.</p>
+      </div>
+      <div class="filters">
+        <select id="filterType">
+          <option value="">All types</option>
+          <option>Full-time</option>
+          <option>Internship</option>
+          <option>Part-time</option>
+        </select>
+        <select id="filterLoc">
+          <option value="">All locations</option>
+        </select>
+      </div>
+    </div>
+    <div class="jobs-grid" id="jobsGrid"></div>
+    <div class="center"><button class="btn btn-outline" id="loadMore">Load more jobs</button></div>
+  </div>
+</section>
+    <div class="how-grid">
+      <div class="how-step" data-action="create-profile" role="button" tabindex="0"><div class="step-num">1</div><h3>Create profile</h3><p>Sign up and build a fresher-friendly profile in minutes.</p><span class="how-cta">Create profile →</span></div>
+      <div class="how-step" data-action="discover-jobs" role="button" tabindex="0"><div class="step-num">2</div><h3>Discover jobs</h3><p>Get matched with roles that suit your skills and interests.</p><span class="how-cta">Discover jobs →</span></div>
+      <div class="how-step" data-action="apply-easily" role="button" tabindex="0"><div class="step-num">3</div><h3>Apply easily</h3><p>One-click apply, track your applications and hear back faster.</p><span class="how-cta">Apply easily →</span></div>
+    </div>
+<!-- CTA -->
+<section class="cta-band">
+  <div class="container cta-inner">
+    <div>
+      <h2>Ready to land your first job?</h2>
+      <p>Join 50,000+ freshers building their career with FreshHire.</p>
+    </div>
+    <button class="btn btn-primary btn-lg" id="ctaBtn">Get Started — It's Free</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="contact" class="footer">
+  <div class="container footer-grid">
+    <div>
+      <a href="#" class="logo light">Fresh<span>Hire</span></a>
+      <p>Helping freshers kickstart their careers since 2024.</p>
+    </div>
+    <div>
+      <h4>For Candidates</h4>
+      <a href="#">Browse Jobs</a><a href="#">Career Advice</a><a href="#">Resume Builder</a>
+    </div>
+    <div>
+      <h4>For Employers</h4>
+      <a href="#">Post a Job</a><a href="#">Pricing</a><a href="#">Hire Talent</a>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <a href="mailto:hello@freshhire.com">hello@freshhire.com</a>
+      <a href="#">+91 98765 43210</a>
+    </div>
+  </div>
+  <div class="footer-bottom container">© 2026 FreshHire. All rights reserved.</div>
+</footer>
+<!-- Job Modal -->
+<div class="modal" id="jobModal">
+  <div class="modal-card">
+    <button class="modal-close" data-close>×</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<!-- Login Modal -->
+<div class="modal" id="loginModal">
+  <div class="modal-card narrow">
+    <button class="modal-close" data-close>×</button>
+    <h2>Welcome back</h2>
+    <p class="muted">Login to apply for jobs and track applications.</p>
+    <form id="loginForm" class="form">
+      <label>Email<input type="email" name="email" required></label>
+      <label>Password<input type="password" name="password" required minlength="6"></label>
+      <div class="form-error" id="loginErr"></div>
+      <button class="btn btn-primary btn-block" type="submit">Login</button>
+      <p class="form-switch">No account? <a href="#" data-switch="signup">Sign up</a></p>
+    </form>
+  </div>
+</div>
+
+<!-- Signup Modal -->
+<div class="modal" id="signupModal">
+  <div class="modal-card narrow">
+    <button class="modal-close" data-close>×</button>
+    <h2>Create your account</h2>
+    <p class="muted">Start applying to fresher jobs in minutes.</p>
+    <form id="signupForm" class="form">
+      <label>Full name<input type="text" name="full_name" required></label>
+      <label>Email<input type="email" name="email" required></label>
+      <label>Phone<input type="tel" name="phone"></label>
+      <label>Password<input type="password" name="password" required minlength="6"></label>
+      <div class="form-error" id="signupErr"></div>
+      <button class="btn btn-primary btn-block" type="submit">Sign Up</button>
+      <p class="form-switch">Already have an account? <a href="#" data-switch="login">Login</a></p>
+    </form>
+  </div>
+</div>
+
+<!-- Profile Modal -->
+<div class="modal" id="profileModal">
+  <div class="modal-card">
+    <button class="modal-close" data-close>×</button>
+    <h2>Create / Update profile</h2>
+    <p class="muted">A complete profile gets 3x more responses from recruiters.</p>
+    <form id="profileForm" class="form grid-2">
+      <label>Date of birth<input type="date" name="dob"></label>
+      <label>Gender
+        <select name="gender">
+          <option value="">Prefer not to say</option>
+          <option value="male">Male</option><option value="female">Female</option><option value="other">Other</option>
+        </select>
+      </label>
+      <label>City<input type="text" name="city"></label>
+      <label>State<input type="text" name="state"></label>
+      <label>Qualification<input type="text" name="qualification" placeholder="B.Tech CSE"></label>
+      <label>College<input type="text" name="college"></label>
+      <label>Graduation year<input type="number" name="graduation_year" min="2000" max="2035"></label>
+      <label>CGPA<input type="number" step="0.01" name="cgpa" min="0" max="10"></label>
+      <label>LinkedIn URL<input type="url" name="linkedin_url"></label>
+      <label>GitHub URL<input type="url" name="github_url"></label>
+      <label class="full">Resume URL<input type="url" name="resume_url" placeholder="https://drive.google.com/..."></label>
+      <label class="full">Skills (comma separated)<input type="text" name="skills" placeholder="Java, SQL, React"></label>
+      <label class="full">About<textarea name="about" rows="3" placeholder="Tell recruiters about yourself"></textarea></label>
+      <div class="form-error full" id="profileErr"></div>
+      <button class="btn btn-primary full" type="submit">Save Profile</button>
+    </form>
+  </div>
+</div>
+
+<!-- Apply Modal -->
+<div class="modal" id="applyModal">
+  <div class="modal-card narrow">
+    <button class="modal-close" data-close>×</button>
+    <h2>Apply for this job</h2>
+    <p class="muted" id="applyJobTitle"></p>
+    <form id="applyForm" class="form">
+      <input type="hidden" name="job_id" id="applyJobId">
+      <label>Cover letter / message
+        <textarea name="cover_letter" rows="6" placeholder="Tell the recruiter why you're a great fit..." required minlength="20"></textarea>
+      </label>
+      <div class="form-error" id="applyErr"></div>
+      <button class="btn btn-primary btn-block" type="submit">Submit Application</button>
+    </form>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
+
+<!-- Job Modal -->
+<div class="modal" id="jobModal">
+  <div class="modal-card">
+    <button class="modal-close" id="modalClose">×</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
